@@ -1,0 +1,104 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Connect a tado bridge",
+        "description": "Home Assistant pairs with the bridge over your local network. The tado cloud is not used.\n\nThe bridge accepts one HomeKit controller only. Remove it first from Apple Home and from the HomeKit Device integration. If the bridge still refuses the pairing, hold the reset button on its back for 10 seconds, until the LEDs flash.",
+        "data": {
+          "bridge": "Bridge",
+          "setup_code": "HomeKit setup code",
+          "store_setup_code": "Store the setup code"
+        },
+        "data_description": {
+          "setup_code": "The 8 digits on the label of the bridge, for example 123-45-678.",
+          "store_setup_code": "With the stored code, Home Assistant pairs again by itself when the bridge loses the pairing, for example after a power cut."
+        }
+      },
+      "pair": {
+        "title": "Connect {name}",
+        "description": "Home Assistant pairs with the bridge over your local network. The tado cloud is not used.\n\nThe bridge accepts one HomeKit controller only. Remove it first from Apple Home and from the HomeKit Device integration. If the bridge still refuses the pairing, hold the reset button on its back for 10 seconds, until the LEDs flash.",
+        "data": {
+          "setup_code": "HomeKit setup code",
+          "store_setup_code": "Store the setup code"
+        },
+        "data_description": {
+          "setup_code": "The 8 digits on the label of the bridge, for example 123-45-678.",
+          "store_setup_code": "With the stored code, Home Assistant pairs again by itself when the bridge loses the pairing, for example after a power cut."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Pair {name} again",
+        "description": "The bridge lost its HomeKit pairing, and Home Assistant has no setup code that the bridge accepts. Enter the setup code to pair again. Your entities are kept.",
+        "data": {
+          "setup_code": "HomeKit setup code",
+          "store_setup_code": "Store the setup code"
+        },
+        "data_description": {
+          "setup_code": "The 8 digits on the label of the bridge, for example 123-45-678.",
+          "store_setup_code": "With the stored code, Home Assistant pairs again by itself the next time."
+        }
+      }
+    },
+    "error": {
+      "invalid_setup_code": "A setup code has 8 digits.",
+      "wrong_setup_code": "The bridge refused this setup code.",
+      "already_paired": "The bridge is paired with another HomeKit controller. Remove it there, or hold the reset button on the back of the bridge for 10 seconds.",
+      "max_tries": "The bridge refuses more attempts. Disconnect its power for a moment and try again.",
+      "busy": "The bridge is pairing with another controller. Try again in a minute.",
+      "not_found": "The bridge was not found on the network.",
+      "cannot_connect": "Could not connect to the bridge.",
+      "not_loaded": "The integration is not loaded. Enable or reload it first."
+    },
+    "abort": {
+      "already_configured": "This bridge is already configured.",
+      "no_bridges": "No tado bridge was found on the network that is not configured yet. Check that the bridge has power and is in the same network as Home Assistant.",
+      "not_found": "The bridge was not found on the network.",
+      "reauth_successful": "The bridge is paired again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "poll_interval": "Interval between reads of all values"
+        },
+        "data_description": {
+          "poll_interval": "The bridge sends changes by itself. The read corrects a value when a change did not arrive."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "heating": {
+        "name": "Heating"
+      },
+      "heat_demand": {
+        "name": "Heat demand"
+      },
+      "bridge_connection": {
+        "name": "Connection"
+      }
+    },
+    "sensor": {
+      "link": {
+        "name": "Link",
+        "state": {
+          "starting": "Starting",
+          "connected": "Connected",
+          "disconnected": "No answer from the bridge",
+          "repairing": "Pairing again",
+          "rejected": "Pairing refused by the bridge",
+          "needs_setup_code": "Setup code needed"
+        }
+      }
+    }
+  },
+  "issues": {
+    "bridge_rejects_pairing": {
+      "title": "The tado bridge {name} refuses the pairing",
+      "description": "The bridge answers on the network, but it refuses the pairing of Home Assistant and reports that it is paired. Home Assistant keeps the pairing and keeps trying.\n\nMost likely another HomeKit controller is paired with the bridge. Remove the bridge there. If that is not possible, hold the reset button on the back of the bridge for 10 seconds, until the LEDs flash. Home Assistant then pairs again by itself if the setup code is stored, and asks for the code otherwise."
+    }
+  }
+}
